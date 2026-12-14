@@ -1278,8 +1278,8 @@ const TROUBADOUR = {
       action: "roll",
     },
     {
-      id: "three-heroes-trigger",
-      description: "The first time three or more heroes use an ability on the same turn, you gain 2 drama.",
+      id: "malice-trigger",
+      description: "The first time that the Director uses an ability that costs Malice, you gain 2 drama.",
       amount: 2,
       minLevel: 1,
       trackUsage: "encounter",
@@ -1458,10 +1458,10 @@ const TROUBADOUR = {
 
   passiveEffects: [],
 };
-const SCION = {
-  id: "scion",
-  className: "Scion",
-  resourceName: "Balance",
+const BEASTHEART = {
+  id: "beastheart",
+  className: "Beastheart",
+  resourceName: "Ferocity",
 
   gains: [
     {
@@ -1472,46 +1472,84 @@ const SCION = {
     },
     {
       id: "turn-start",
-      description: "At the start of each of your turns during combat, you gain 2 balance.",
-      amount: "2",
+      description: "At the start of each of your turns during combat, you gain 1d3 ferocity.",
+      amount: "1d3",
       minLevel: 1,
+      action: "roll",
     },
     {
       id: "turn-start-lv7",
-      description: "At the start of each of your turns during combat, you gain 3 balance.",
-      amount: "3",
+      description: "At the start of each of your turns during combat, you gain 1d3+1 ferocity.",
+      amount: "1d3+1",
       minLevel: 7,
-      replaces: "turn-start",
+      action: "roll",
     },
     {
-      id: "weapon-trigger",
-      description: "The first time in a combat round that you or an ally within 10 squares of you uses an ability with a Weapon tag, you gain 1 balance.",
-      amount: 1,
-      minLevel: 1,
-      trackUsage: "round",
-    },
-    {
-      id: "magic-trigger",
-      description: "The first time in a combat round that you or an ally within 10 squares of you uses an ability with a Magic tag, you gain 1 balance.",
-      amount: 1,
-      minLevel: 1,
-      trackUsage: "round",
-    },
-    {
-      id: "mythweaver",
-      description: "You gain 2 balance the first time in an encounter you or an ally within 10 squares rolls with an edge or uses one or more surges.",
+      id: "companion-trigger",
+      description: "The first time each combat round that a creature adjacent to your companion takes damage, you gain 2 ferocity.",
       amount: 2,
+      minLevel: 1,
+      trackUsage: "round",
+    },
+    {
+      id: "companion-trigger-lv4",
+      description: "The first time each combat round that a creature adjacent to your companion takes damage, you gain 3 ferocity.",
+      amount: 3,
       minLevel: 4,
-      trackUsage: "encounter",
+      replaces: "companion-trigger",
+      trackUsage: "round",
     },
   ],
 
-  spends: [
+  passiveEffects: [],
+};
+const MAGEWRIGHT = {
+  id: "magewright",
+  className: "Magewright",
+  resourceName: "Wonder",
+
+  gains: [
     {
-      id: "spend-heed-the-call-of-glory",
-      description: "<strong>Heed the Call to Glory</strong> (Mythweaver, triggered action): The target ally gains a surge, the targets can then shift R ([[@characteristics.reason.value]]) squares. After the movement, or if they choose not to move, the targets gain an edge on their next ability used before the end of the encounter if they are adjacent to an enemy. <br><strong>Spend 1 Balance:</strong> The targets shift 2xR ([[2 * @characteristics.reason.value]]) instead.",
-      cost: 1,
+      id: "combat-start",
+      description: "At the start of a combat encounter, you gain wonder equal to your Victories.",
+      amount: "victories",
       minLevel: 1,
+    },
+    {
+      id: "turn-start",
+      description: "At the start of each of your turns during combat, you gain 1d3 wonder.",
+      amount: "1d3",
+      minLevel: 1,
+      action: "roll",
+    },
+    {
+      id: "turn-start-lv7",
+      description: "At the start of each of your turns during combat, you gain 1d3+1 wonder.",
+      amount: "1d3+1",
+      minLevel: 7,
+      action: "roll",
+    },
+    {
+      id: "surges-trigger",
+      description: "The first time in an encounter that you or an ally spends 3 surges to deal extra damage, you gain 1d3 wonder.",
+      amount: "1d3",
+      minLevel: 1,
+      action: "roll",
+      
+    },
+    {
+      id: "surges-trigger",
+      description: "The first time in an encounte that you or an ally spends 2 surges to increase the potency of an ability, you gain 1d3 wonder.",
+      amount: "1d3",
+      minLevel: 1,
+      action: "roll",
+    },
+    {
+      id: "catalyst-trigger",
+      description: "The first time each combat round that a creature creates or consumes an elixir or uses a consumable treasure, you gain 1 wonder.",
+      amount: "1",
+      minLevel: 1,
+      trackUsage: "round",
     },
   ],
 
@@ -1531,7 +1569,8 @@ export const CLASS_DEFINITIONS = {
   tactician:    TACTICIAN,
   talent:       TALENT,
   troubadour:   TROUBADOUR,
-  scion:        SCION,
+  beastheart:   BEASTHEART
+  magewright:   MAGEWRIGHT
 };
 
 /**
