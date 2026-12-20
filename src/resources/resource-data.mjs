@@ -1569,7 +1569,7 @@ export const CLASS_DEFINITIONS = {
   tactician:    TACTICIAN,
   talent:       TALENT,
   troubadour:   TROUBADOUR,
-  beastheart:   BEASTHEART
+  beastheart:   BEASTHEART,
   magewright:   MAGEWRIGHT
 };
 
