@@ -1555,6 +1555,102 @@ const MAGEWRIGHT = {
 
   passiveEffects: [],
 };
+const HUNTSMAN = {
+  id: "huntsman",
+  className: "Huntsman",
+  resourceName: "Insight",
+
+  gains: [
+    {
+      id: "combat-start",
+      description: "At the start of a combat encounter, you gain insight equal to your Victories.",
+      amount: "victories",
+      minLevel: 1,
+    },
+    {
+      id: "turn-start",
+      description: "At the start of each of your turns during combat, you gain 2 insight.",
+      amount: "2",
+      minLevel: 1,
+    },
+    {
+      id: "turn-start-lv7",
+      description: "At the start of each of your turns during combat, you gain 3 insight. (Abyssal Insights)",
+      amount: "3",
+      minLevel: 7,
+      replaces: "turn-start",
+    },
+    {
+      id: "condition-trigger",
+      description: "The first time in each combat round that a condition or unique effect is imposed on an enemy, you gain 1 insight.",
+      amount: 1,
+      minLevel: 1,
+      trackUsage: "round",
+    },
+    {
+      id: "condition-trigger-lv4",
+      description: "The first time in each combat round that a condition or unique effect is imposed on an enemy, you gain 2 insight. (Deeper Insights)",
+      amount: 2,
+      minLevel: 4,
+      replaces: "condition-trigger",
+      trackUsage: "round",
+    },
+    {
+      id: "condition-trigger-lv10",
+      description: "The first time in each combat round that a condition or unique effect is imposed on an enemy, you gain 3 insight. (Cosmic Insights)",
+      amount: 3,
+      minLevel: 10,
+      replaces: "condition-trigger-lv4",
+      trackUsage: "round",
+    },
+    {
+      id: "slay-trigger",
+      description: "The first time in an encounter that a non-minion enemy is reduced to 0 Stamina, or a solo enemy becomes winded, you gain 3 insight.",
+      amount: "3",
+      minLevel: 1,
+      trackUsage: "encounter",
+    },
+  ],
+
+  // Monstrous Manifestations tables, aspect/kit-specific passive benefits
+  growthTables: [
+    {
+      id: "blood-warrior",
+      label: "Monstrous Manifestations, Blood Warrior",
+      requiresSubclass: "Blood Warrior",
+      rows: [
+        { threshold: 3, description: "When you use the Demon Rush or Speed Demon maneuver, you gain 1 surge. You can shift into and while within difficult terrain. You have a bane on tests made to assist another creature with a test.", grantsSurge: 1, minLevel: 1 },
+        { threshold: 6, description: "Your strikes deal extra corruption, fire, or poison damage equal to your Intuition ([[@characteristics.intuition.value]]). You can’t be frightened. Whenever you spend cruelty, the Director gains 1 Malice.", minLevel: 1, },
+        { threshold: 9, description: "You can’t be slowed. You have damage immunity equal to your Might ([[@characteristics.might.value]]). Others can’t enable you to spend Recoveries.", minLevel: 1 },
+        { threshold: 12, description: "You transform into a Flaying Fiend (see Monsters Within) and take on certain behaviors detailed in the Dark Metamorphosis feature.", minLevel: 1, },
+      ],
+    },
+   {
+      id: "mind-killer",
+      label: "Monstrous Manifestations, Mind Killer",
+      requiresSubclass: "Mind Killer",
+      rows: [
+        { threshold: 3, description: "When you use the Tides of Force or Waves of Force maneuver, you gain 1 surge. Whenever you force move a creature or object, the forced movement distance gains a +1 bonus. You have a bane on tests made to assist another creature with a test.", grantsSurge: 1, minLevel: 1 },
+        { threshold: 6, description: "Your strikes deal extra acid, lightning, or psychic damage equal to your Intuition ([[@characteristics.intuition.value]]). You can’t be frightened. Whenever you spend cruelty, the Director gains 1 Malice.", minLevel: 1, },
+        { threshold: 9, description: "You can’t be dazed. You have damage immunity equal to your Might ([[@characteristics.might.value]]). Others can’t enable you to spend Recoveries.", minLevel: 1 },
+        { threshold: 12, description: "You transform into an Eldritch Ascendant (see Monsters Within) and take on certain behaviors detailed in the Dark Metamorphosis feature.", minLevel: 1, },
+      ],
+    },
+   {
+      id: "night-watcher",
+      label: "Monstrous Manifestations, Night Watcher",
+      requiresSubclass: "Night Watcher",
+      rows: [
+        { threshold: 3, description: "When you use the Huntsman’s Hex or Monstrous Hex maneuver, you gain 1 surge. Enemy spaces are not difficult terrain for you, and you can move through 1 square of solid matter once per turn.You have a bane on tests made to assist another creature with a test.", grantsSurge: 1, minLevel: 1 },
+        { threshold: 6, description: "Your strikes deal extra cold, corruption, or psychic damage equal to your Intuition ([[@characteristics.intuition.value]]). You can’t be frightened. Whenever you spend cruelty, the Director gains 1 Malice.", minLevel: 1, },
+        { threshold: 9, description: "You can’t be bleeding. You have damage immunity equal to your Might ([[@characteristics.might.value]]). Others can’t enable you to spend Recoveries.", minLevel: 1 },
+        { threshold: 12, description: "You transform into a Midnight Wight (see Monsters Within) and take on certain behaviors detailed in the Dark Metamorphosis feature.", minLevel: 1, },
+      ],
+    },
+  ],
+
+  passiveEffects: [],
+};
     
 // ── Registry ─────────────────────────────────────────────────────────────────
 
@@ -1570,7 +1666,8 @@ export const CLASS_DEFINITIONS = {
   talent:       TALENT,
   troubadour:   TROUBADOUR,
   beastheart:   BEASTHEART,
-  magewright:   MAGEWRIGHT
+  magewright:   MAGEWRIGHT,
+  huntsman:     HUNTSMAN,
 };
 
 /**
