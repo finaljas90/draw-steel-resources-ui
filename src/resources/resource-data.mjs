@@ -404,25 +404,25 @@ const ELEMENTALIST = {
 const FURY = {
   id: "fury",
   className: "Fury",
-  resourceName: "Ferocity",
+  resourceName: "Rage",
 
   gains: [
     {
       id: "combat-start",
-      description: "At the start of a combat encounter, you gain ferocity equal to your Victories.",
+      description: "At the start of a combat encounter, you gain rage equal to your Victories.",
       amount: "victories",
       minLevel: 1,
     },
     {
       id: "turn-start",
-      description: "At the start of each of your turns during combat, you gain 1d3 ferocity.",
+      description: "At the start of each of your turns during combat, you gain 1d3 rage.",
       amount: "1d3",
       minLevel: 1,
       action: "roll",
     },
     {
       id: "turn-start-lv7",
-      description: "At the start of each of your turns during combat, you gain 1d3 + 1 ferocity. (Greater Ferocity)",
+      description: "At the start of each of your turns during combat, you gain 1d3 + 1 rage. (Greater Ferocity)",
       amount: "1d3 + 1",
       minLevel: 7,
       replaces: "turn-start",
@@ -430,14 +430,14 @@ const FURY = {
     },
     {
       id: "damage-trigger",
-      description: "The first time each combat round that you take damage, you gain 1 ferocity.",
+      description: "The first time each combat round that you take damage, you gain 1 rage.",
       amount: 1,
       minLevel: 1,
       trackUsage: "round",
     },
     {
       id: "damage-trigger-lv4",
-      description: "The first time each combat round that you take damage, you gain 2 ferocity. (Damaging Ferocity)",
+      description: "The first time each combat round that you take damage, you gain 2 rage. (Damaging Ferocity)",
       amount: 2,
       minLevel: 4,
       replaces: "damage-trigger",
@@ -445,7 +445,7 @@ const FURY = {
     },
     {
       id: "damage-trigger-lv10",
-      description: "The first time each combat round that you take damage, you gain 3 ferocity. (Primordial Ferocity)",
+      description: "The first time each combat round that you take damage, you gain 3 rage. (Primordial Ferocity)",
       amount: 3,
       minLevel: 10,
       replaces: "damage-trigger-lv4",
@@ -453,7 +453,7 @@ const FURY = {
     },
     {
       id: "winded-dying",
-      description: "The first time you become winded or are dying in an encounter, you gain 1d3 ferocity.",
+      description: "The first time you become winded or are dying in an encounter, you gain 1d3 rage.",
       amount: "1d3",
       minLevel: 1,
       action: "roll",
@@ -465,7 +465,7 @@ const FURY = {
     // Aspect Triggered Actions (filtered by subclass)
     {
       id: "spend-lines-of-force",
-      description: "<strong>Lines of Force</strong> (Berserker)<br><em>Trigger: You or one creature within melee 1 would be force moved.</em><br>Effect: You select a new target of the same size or smaller within distance to be force moved instead. You become the source of the forced movement, determine the new target's destination, and can push the target. The forced movement distance gains a bonus equal to your Might score ([[@characteristics.might.value]]).<br><strong>Spend 1 Ferocity:</strong> The forced movement distance gains a bonus equal to twice your Might score ([[2 * @characteristics.might.value]]) instead.",
+      description: "<strong>Lines of Force</strong> (Berserker)<br><em>Trigger: You or one creature within melee 1 would be force moved.</em><br>Effect: You select a new target of the same size or smaller within distance to be force moved instead. You become the source of the forced movement, determine the new target's destination, and can push the target. The forced movement distance gains a bonus equal to your Might score ([[@characteristics.might.value]]).<br><strong>Spend 1 Rage:</strong> The forced movement distance gains a bonus equal to twice your Might score ([[2 * @characteristics.might.value]]) instead.",
       cost: 1,
       minLevel: 1,
       requiresSubclass: "Berserker",
@@ -473,7 +473,7 @@ const FURY = {
     },
     {
       id: "spend-unearthly-reflexes",
-      description: "<strong>Unearthly Reflexes</strong> (Reaver)<br><em>Trigger: You take damage.</em><br>Effect: You take half the damage from the triggering effect and can shift up to a number of squares equal to your Agility score ([[@characteristics.agility.value]]).<br><strong>Spend 1 Ferocity:</strong> If the damage has any potency effects associated with it, the potency is reduced by 1 for you.",
+      description: "<strong>Unearthly Reflexes</strong> (Reaver)<br><em>Trigger: You take damage.</em><br>Effect: You take half the damage from the triggering effect and can shift up to a number of squares equal to your Agility score ([[@characteristics.agility.value]]).<br><strong>Spend 1 Rage:</strong> If the damage has any potency effects associated with it, the potency is reduced by 1 for you.",
       cost: 1,
       minLevel: 1,
       requiresSubclass: "Reaver",
@@ -481,7 +481,7 @@ const FURY = {
     },
     {
       id: "spend-furious-change",
-      description: "<strong>Furious Change</strong> (Stormwight)<br><em>Trigger: You lose Stamina and are not dying.</em><br>Effect: You gain temporary Stamina equal to your Might score ([[@characteristics.might.value]]) and can enter your animal form or hybrid form.<br><strong>Spend 1 Ferocity:</strong> If you are not dying, you can spend a Recovery.",
+      description: "<strong>Furious Change</strong> (Stormwight)<br><em>Trigger: You lose Stamina and are not dying.</em><br>Effect: You gain temporary Stamina equal to your Might score ([[@characteristics.might.value]]) and can enter your animal form or hybrid form.<br><strong>Spend 1 Rage:</strong> If you are not dying, you can spend a Recovery.",
       cost: 1,
       minLevel: 1,
       requiresSubclass: "Stormwight",
@@ -489,7 +489,7 @@ const FURY = {
     },
     {
       id: "spend-aspect-wild",
-      description: "<strong>Aspect of the Wild</strong> (Stormwight)<br>You can shapeshift into your animal form, hybrid form, or back into your true form. While in animal or hybrid form, you can speak normally and speak to animals who share your form. In a negotiation with an animal in animal form, treat your Renown as 2 higher.<br><strong>Spend 1 Ferocity:</strong> As a free maneuver, shapeshift a second time.",
+      description: "<strong>Aspect of the Wild</strong> (Stormwight)<br>You can shapeshift into your animal form, hybrid form, or back into your true form. While in animal or hybrid form, you can speak normally and speak to animals who share your form. In a negotiation with an animal in animal form, treat your Renown as 2 higher.<br><strong>Spend 1 Rage:</strong> As a free maneuver, shapeshift a second time.",
       cost: 1,
       minLevel: 1,
       requiresSubclass: "Stormwight",
@@ -497,7 +497,7 @@ const FURY = {
     // Primordial Strike (all Fury, level 4+)
     {
       id: "spend-primordial-strike",
-      description: "<strong>Primordial Strike</strong>: As part of any strike, spend 1 ferocity to gain 1 surge that must be used for that strike. The surge's extra damage can be acid, cold, corruption, fire, lightning, poison, or sonic (your choice).",
+      description: "<strong>Primordial Strike</strong>: As part of any strike, spend 1 rage to gain 1 surge that must be used for that strike. The surge's extra damage can be acid, cold, corruption, fire, lightning, poison, or sonic (your choice).",
       cost: 1,
       minLevel: 4,
       grantsSurge: 1,
@@ -773,25 +773,25 @@ const NULL = {
 const SHADOW = {
   id: "shadow",
   className: "Shadow",
-  resourceName: "Insight",
+  resourceName: "Doom",
 
   gains: [
     {
       id: "combat-start",
-      description: "At the start of a combat encounter, you gain insight equal to your Victories.",
+      description: "At the start of a combat encounter, you gain doom equal to your Victories.",
       amount: "victories",
       minLevel: 1,
     },
     {
       id: "turn-start",
-      description: "At the start of each of your turns during combat, you gain 1d3 insight.",
+      description: "At the start of each of your turns during combat, you gain 1d3 doom.",
       amount: "1d3",
       minLevel: 1,
       action: "roll",
     },
     {
       id: "turn-start-lv7",
-      description: "At the start of each of your turns during combat, you gain 1d3 + 1 insight. (Keen Insight)",
+      description: "At the start of each of your turns during combat, you gain 1d3 + 1 doom. (Keen Insight)",
       amount: "1d3 + 1",
       minLevel: 7,
       replaces: "turn-start",
@@ -799,14 +799,14 @@ const SHADOW = {
     },
     {
       id: "surge-damage-trigger",
-      description: "The first time each combat round that you deal damage incorporating 1 or more surges, you gain 1 insight.",
+      description: "The first time each combat round that you deal damage incorporating 1 or more surges, you gain 1 doom.",
       amount: 1,
       minLevel: 1,
       trackUsage: "round",
     },
     {
       id: "surge-damage-trigger-lv4",
-      description: "The first time each combat round that you deal damage incorporating 1 or more surges, you gain 2 insight. (Surge of Insight)",
+      description: "The first time each combat round that you deal damage incorporating 1 or more surges, you gain 2 doom. (Surge of Insight)",
       amount: 2,
       minLevel: 4,
       replaces: "surge-damage-trigger",
@@ -814,16 +814,16 @@ const SHADOW = {
     },
     {
       id: "surge-damage-trigger-lv10",
-      description: "The first time each combat round that you deal damage incorporating 1 or more surges, you gain 3 insight. (Death Pool)",
+      description: "The first time each combat round that you deal damage incorporating 1 or more surges, you gain 3 doom. (Death Pool)",
       amount: 3,
       minLevel: 10,
       replaces: "surge-damage-trigger-lv4",
       trackUsage: "round",
     },
-    // Edge Discount, gain 1 insight to account for the discount
+    // Edge Discount, gain 1 doom to account for the discount
     {
       id: "edge-discount",
-      description: "<strong>Edge Discount:</strong> The first time in a combat round that you use an ability with an edge or double edge, if it’s a heroic ability, it costs 1 less. Otherwise, you gain 1 insight.",
+      description: "<strong>Edge Discount:</strong> The first time in a combat round that you use an ability with an edge or double edge, if it’s a heroic ability, it costs 1 less. Otherwise, you gain 1 doom.",
       amount: 1,
       minLevel: 1,
     },
@@ -833,7 +833,7 @@ const SHADOW = {
     // College Features (Maneuvers)
     {
       id: "spend-black-ash-teleport",
-      description: "<strong>Black Ash Teleport</strong> (Black Ash, maneuver): You teleport up to 5 squares. If you have concealment or cover at your destination, you can use the Hide maneuver even if you are observed. If you successfully hide, you gain 1 surge.<br><strong>Spend 1+ Insight:</strong> You teleport 1 additional square for each insight spent.",
+      description: "<strong>Black Ash Teleport</strong> (Black Ash, maneuver): You teleport up to 5 squares. If you have concealment or cover at your destination, you can use the Hide maneuver even if you are observed. If you successfully hide, you gain 1 surge.<br><strong>Spend 1+ Doom:</strong> You teleport 1 additional square for each doom spent.",
       cost: 1,
       minLevel: 1,
       requiresSubclass: "Black Ash",
@@ -842,7 +842,7 @@ const SHADOW = {
     },
     {
       id: "spend-coat-the-blade",
-      description: "<strong>Coat the Blade</strong> (Caustic Alchemy, maneuver): You gain 2 surges. Additionally, whenever you use a surge before the end of the encounter, you can choose to have it deal poison damage.<br><strong>Spend 1+ Insight:</strong> For each insight spent, you gain 1 additional surge.",
+      description: "<strong>Coat the Blade</strong> (Caustic Alchemy, maneuver): You gain 2 surges. Additionally, whenever you use a surge before the end of the encounter, you can choose to have it deal poison damage.<br><strong>Spend 1+ Doom:</strong> For each doom spent, you gain 1 additional surge.",
       cost: 1,
       minLevel: 1,
       requiresSubclass: "Caustic Alchemy",
@@ -853,7 +853,7 @@ const SHADOW = {
     },
     {
       id: "spend-im-no-threat",
-      description: "<strong>I'm No Threat</strong> (Harlequin Mask, maneuver): You envelop yourself in an illusion that makes you appear nonthreatening and harmless to enemies. While this illusion lasts, your strikes gain an edge, and when you take the Disengage move action, you gain a +1 bonus to the distance you can shift. The illusion ends when you harm another creature, physically interact with a creature, use this ability again, or end it voluntarily. If you end it by harming another creature, you gain 1 surge.<br><strong>Spend 1 Insight:</strong> Choose a creature within 10 squares whose size is no more than 1 greater than yours. The illusion makes you appear as that creature, covering your entire body, clothing, armor, and voice. You gain an edge on tests made to convince their allies that you are that creature.",
+      description: "<strong>I'm No Threat</strong> (Harlequin Mask, maneuver): You envelop yourself in an illusion that makes you appear nonthreatening and harmless to enemies. While this illusion lasts, your strikes gain an edge, and when you take the Disengage move action, you gain a +1 bonus to the distance you can shift. The illusion ends when you harm another creature, physically interact with a creature, use this ability again, or end it voluntarily. If you end it by harming another creature, you gain 1 surge.<br><strong>Spend 1 Doom:</strong> Choose a creature within 10 squares whose size is no more than 1 greater than yours. The illusion makes you appear as that creature, covering your entire body, clothing, armor, and voice. You gain an edge on tests made to convince their allies that you are that creature.",
       cost: 1,
       minLevel: 1,
       requiresSubclass: "Harlequin Mask",
@@ -869,7 +869,7 @@ const SHADOW = {
     },
     {
       id: "spend-defensive-roll",
-      description: "<strong>Defensive Roll</strong> (Caustic Alchemy, triggered action)<br><em>Trigger: Another creature damages you.</em><br>Effect: You take half the triggering damage, then can shift up to 2 squares after the triggering effect resolves. If you end this shift with concealment or cover, you can use the Hide maneuver even if you are observed.<br><strong>Spend 1 Insight:</strong> The potency of any effects associated with the triggering damage are reduced by 1 for you.",
+      description: "<strong>Defensive Roll</strong> (Caustic Alchemy, triggered action)<br><em>Trigger: Another creature damages you.</em><br>Effect: You take half the triggering damage, then can shift up to 2 squares after the triggering effect resolves. If you end this shift with concealment or cover, you can use the Hide maneuver even if you are observed.<br><strong>Spend 1 Doom:</strong> The potency of any effects associated with the triggering damage are reduced by 1 for you.",
       cost: 1,
       minLevel: 1,
       requiresSubclass: "Caustic Alchemy",
@@ -877,7 +877,7 @@ const SHADOW = {
     },
     {
       id: "spend-in-all-this-confusion",
-      description: "<strong>In All This Confusion</strong> (Black Ash, triggered action)<br><em>Trigger: You take damage.</em><br>Effect: You take half the damage, then can teleport up to 4 squares after the triggering effect resolves.<br><strong>Spend 1+ Insight:</strong> You teleport 1 additional square for each insight spent.",
+      description: "<strong>In All This Confusion</strong> (Black Ash, triggered action)<br><em>Trigger: You take damage.</em><br>Effect: You take half the damage, then can teleport up to 4 squares after the triggering effect resolves.<br><strong>Spend 1+ Doom:</strong> You teleport 1 additional square for each doom spent.",
       cost: 1,
       minLevel: 1,
       requiresSubclass: "Black Ash",
@@ -896,7 +896,7 @@ const SHADOW = {
     // Level 8, Time Bomb (Caustic Alchemy)
     {
       id: "spend-time-bomb",
-      description: "<strong>Time Bomb</strong> (Caustic Alchemy, free maneuver, once per round): Choose a 2 cube within 10. Each enemy in the area takes [[/damage @characteristics.agility.value]] (acid, fire, or poison, your choice). For each combat round since last used, the area increases by 1 and you gain 1 surge for this ability. After use or at end of encounter, its area and surges reset.<br><strong>Spend 2+ Insight:</strong> For every 2 insight spent, increase the cube's size by 1 and gain 1 surge that can only be used with this ability.",
+      description: "<strong>Time Bomb</strong> (Caustic Alchemy, free maneuver, once per round): Choose a 2 cube within 10. Each enemy in the area takes [[/damage @characteristics.agility.value]] (acid, fire, or poison, your choice). For each combat round since last used, the area increases by 1 and you gain 1 surge for this ability. After use or at end of encounter, its area and surges reset.<br><strong>Spend 2+ Doom:</strong> For every 2 doom spent, increase the cube's size by 1 and gain 1 surge that can only be used with this ability.",
       cost: 2,
       minLevel: 8,
       requiresSubclass: "Caustic Alchemy",
@@ -904,7 +904,7 @@ const SHADOW = {
       spendXTitle: "Time Bomb",
       spendXStep: 2,
       grantsSurgePerSpend: true,
-      spendXDetail: "Time Bomb, Spent {spendAmount} insight. Cube size +{cubeIncrease}, gained {surgesGained} surge(s).",
+      spendXDetail: "Time Bomb, Spent {spendAmount} doom. Cube size +{cubeIncrease}, gained {surgesGained} surge(s).",
       trackUsage: "round",
     },
   ],
