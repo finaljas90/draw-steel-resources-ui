@@ -1466,7 +1466,7 @@ const BEASTHEART = {
   gains: [
     {
       id: "combat-start",
-      description: "At the start of a combat encounter, you gain drama equal to your Victories.",
+      description: "At the start of a combat encounter, you gain ferocity equal to your Victories.",
       amount: "victories",
       minLevel: 1,
     },
@@ -1498,7 +1498,10 @@ const BEASTHEART = {
       minLevel: 4,
       replaces: "companion-trigger",
       trackUsage: "round",
-    },
+      },
+  ],
+
+  spends: [
   ],
 
   passiveEffects: [],
@@ -1530,7 +1533,7 @@ const MAGEWRIGHT = {
       action: "roll",
     },
     {
-      id: "surges-trigger",
+      id: "surges-damage-trigger",
       description: "The first time in an encounter that you or an ally spends 3 surges to deal extra damage, you gain 1d3 wonder.",
       amount: "1d3",
       minLevel: 1,
@@ -1538,7 +1541,7 @@ const MAGEWRIGHT = {
       
     },
     {
-      id: "surges-trigger",
+      id: "surges-potency-trigger",
       description: "The first time in an encounte that you or an ally spends 2 surges to increase the potency of an ability, you gain 1d3 wonder.",
       amount: "1d3",
       minLevel: 1,
