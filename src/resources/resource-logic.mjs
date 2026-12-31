@@ -42,12 +42,17 @@ export function getHeroLevel(actor) {
   return Number(classItem?.system?.level) || 1;
 }
 
-/** Get the class definition for an actor, trying resource name then class name. */
+/** Get the class definition for an actor.
+ *  Prefer class name because multiple classes can share a resource name.
+ */
 export function getClassDefinition(actor) {
   const classItem = getClassItem(actor);
   if (!classItem) return null;
-  return getClassByResourceName(classItem.system?.primary) ?? getClassByName(classItem.name);
+
+  return getClassByName(classItem.name)
+    ?? getClassByResourceName(classItem.system?.primary);
 }
+
 
 // ── Entry resolution ─────────────────────────────────────────────────────────
 
