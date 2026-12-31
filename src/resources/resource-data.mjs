@@ -1538,14 +1538,15 @@ const MAGEWRIGHT = {
       amount: "1d3",
       minLevel: 1,
       action: "roll",
-      
+      trackUsage: "encounter",
     },
     {
       id: "surges-potency-trigger",
-      description: "The first time in an encounte that you or an ally spends 2 surges to increase the potency of an ability, you gain 1d3 wonder.",
+      description: "The first time in an encounter that you or an ally spends 2 surges to increase the potency of an ability, you gain 1d3 wonder.",
       amount: "1d3",
       minLevel: 1,
       action: "roll",
+      trackUsage: "encounter",
     },
     {
       id: "catalyst-trigger",
